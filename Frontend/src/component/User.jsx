@@ -13,7 +13,7 @@ const User = () =>{
     return(
         <div>
             <ul>
-                {users.map((user)=>(
+                {users.map((user,index)=>(
                     <li key={user.id}>Name : {user.name}</li>
                 ))}
             </ul>

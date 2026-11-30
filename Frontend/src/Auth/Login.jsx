@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react'
 import { z } from 'zod';
+import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
@@ -36,7 +37,7 @@ const Login = () => {
   return (
     <div>
         <form onSubmit={(e)=>handleSubmit(e)}>
-            <label>Email : </label>
+            <Label>Email : </Label>
             <input type="email" 
             placeholder='Enter the Email'
             name = 'email'

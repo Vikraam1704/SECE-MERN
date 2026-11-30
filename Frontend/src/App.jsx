@@ -14,6 +14,8 @@ import Dashboard from "./component/Dashboard"
 import Course from "./component/Course"
 import CourseDetails from "./component/CourseDetails"
 import User from "./component/User"
+import NotFound from "./pages/NotFound"
+import ErrorBoundray from "./component/ErrorBoundray"
 const App = () => {
   // const message = "<script>alert('Hacked!!!')</script>"
   return (
@@ -22,8 +24,17 @@ const App = () => {
         <Route path='/dashboard' element={<Dashboard/>}>
           <Route path="home" element={<Home name="viky"/>}/>
           <Route path='about' element={<About name="viky"/>} />
-          <Route path='contact' element={<Contact/>} />
-          <Route path="service" element={<Service/>}></Route>
+          <Route path='contact' element={
+            <ErrorBoundray>
+              <Contact/>
+            </ErrorBoundray>
+            }
+             />
+          <Route path="service" element={
+            <ErrorBoundray>
+              <Service/>
+            </ErrorBoundray> 
+            }></Route>
           <Route path='state' element={<Counter/>} />
           <Route path='effect' element={<Effect/>} />
           <Route path='userdata' element={<FetchApi/>} />
@@ -35,6 +46,7 @@ const App = () => {
           </Route>
         </Route>
         <Route path='/' element={<Login/>} />
+        <Route path="*" element={<NotFound/>}/>
       </Routes>
     </>
   )

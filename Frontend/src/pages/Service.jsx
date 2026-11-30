@@ -1,8 +1,14 @@
 import React from 'react'
 
 const Service = () => {
+  const message = null;
   return (
-    <div>Service</div>
+    <>
+      <h1>Service</h1>
+      <div>{message.map(n =>(
+        <p>{n}</p>
+      ))}</div>
+    </>
   )
 }
 
