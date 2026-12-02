@@ -16,6 +16,8 @@ import CourseDetails from "./component/CourseDetails"
 import User from "./component/User"
 import NotFound from "./pages/NotFound"
 import ErrorBoundray from "./component/ErrorBoundray"
+import Todo from './component/Todo'
+import TodoApi from "./component/TodoApi"
 const App = () => {
   // const message = "<script>alert('Hacked!!!')</script>"
   return (
@@ -40,6 +42,8 @@ const App = () => {
           <Route path='userdata' element={<FetchApi/>} />
           <Route path='props' element={<Parent/>} />
           <Route path='reducer' element={<Reducer/>} />
+          <Route path='todo' element={<Todo/>} />
+          <Route path='todoapi' element={<TodoApi/>} />
           <Route path='user' element={<User/>}/>
           <Route path='course' element={<Course/>} >
             <Route path='course/:id' element={<CourseDetails/>} />

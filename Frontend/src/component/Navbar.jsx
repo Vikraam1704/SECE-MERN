@@ -40,6 +40,12 @@ const Navbar = () => {
               <Link to="course">Course</Link>
             </li>
             <li className="list">
+              <Link to="todo">Todo</Link>
+            </li>
+            <li className="list">
+              <Link to="todoapi">TodoWithApi</Link>
+            </li>
+            <li className="list">
               <Link to="/">Login</Link>
             </li>
         </ul>
