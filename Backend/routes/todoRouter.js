@@ -4,10 +4,12 @@ const { getTodo, getTodoById, createTodo, editTodo, deleteTodo }
 
 const todoRouter = express.Router();
 
-todoRouter.get('/', getTodo);
-todoRouter.get('/:id',getTodoById);
-todoRouter.post('/', createTodo);
-todoRouter.put('/:id', editTodo);
-todoRouter.delete('/:id', deleteTodo);
+const {protect} = require('../middleware/AuthMiddleware')
+
+todoRouter.get('/', protect, getTodo);
+todoRouter.get('/:id', protect, getTodoById);
+todoRouter.post('/', protect, createTodo);
+todoRouter.put('/:id', protect, editTodo);
+todoRouter.delete('/:id', protect, deleteTodo);
 
 module.exports = todoRouter

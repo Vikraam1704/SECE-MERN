@@ -1,7 +1,7 @@
 const Todo = require('../models/Todo')
 exports.getTodo = async (req,res,next) =>{
     try{
-        const data = await Todo.find();
+        const data = await Todo.find({user : req.user.id});
         res.status(200).json(data);
     }catch(err){
         next(err);
@@ -11,7 +11,16 @@ exports.getTodo = async (req,res,next) =>{
 exports.getTodoById = async (req,res,next) =>{
     try{
         // const id = await req.params.id;
-        const data = await Todo.findById(req.params.id);
+        const data = await Todo.findById({
+            _id:req.params.id,
+            user : req.user.id
+        });
+
+        if(!data){
+            return res.status(404).json({
+                message : "Task not Found"
+            })
+        }
         res.status(200).json(data);
     }catch(err){
         next(err);
@@ -20,8 +29,11 @@ exports.getTodoById = async (req,res,next) =>{
 
 exports.createTodo = async (req,res,next) =>{
     try{
-        const newTask = new Todo(req.body);
-        const data = await newTask.save();
+        const {task,completed} = req.body;
+        const data = await Todo.create({
+            task,
+            user  : req.user.id
+        })
         res.status(201).json(data);
     }catch(err){
         next(err);
@@ -30,7 +42,19 @@ exports.createTodo = async (req,res,next) =>{
 
 exports.editTodo = async (req,res,next) =>{
     try{
-        const data = await Todo.findByIdAndUpdate(req.params.id,req.body,{new:true});
+        const data = await Todo.findByIdAndUpdate(
+        {
+            _id : req.params.id,
+            user : req.user.id
+        },req.body,
+        {new:true,runValidators:true});
+
+        if(!data){
+            return res.status(404).json({
+                message : "Task not Found"
+            })
+        }
+
         res.status(200).json(data);
     }catch(err){
         next(err);
@@ -39,7 +63,17 @@ exports.editTodo = async (req,res,next) =>{
 
 exports.deleteTodo = async (req,res,next) =>{
     try{
-        await Todo.findByIdAndDelete(req.params.id);
+        const data = await Todo.findByIdAndDelete({
+            _id : req.params.id,
+            user : req.user.id
+        });
+
+        if(!data){
+            return res.status(404).json({
+                message : "Task not Found"
+            })
+        }
+
         res.status(200).json({
             message : "Task Deleted Successfully"
         });
