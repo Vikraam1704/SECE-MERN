@@ -9,6 +9,7 @@ const helmet = require('helmet');
 const errorMiddleware = require('./middleware/errorMiddleware');
 const userRouter = require('./routes/userRouter');
 const fileRouter = require('./routes/fileRouter');
+const aiRouter = require('./routes/aiRouter')
 const cookieParser = require('cookie-parser');
 const app = express();
 
@@ -21,6 +22,7 @@ app.use(egRouter);
 app.use('/todo',todoRouter);
 app.use('/user',userRouter);
 app.use('/file',fileRouter);
+app.use('/chat',aiRouter);
 
 app.use(errorMiddleware);
 connectDB();
