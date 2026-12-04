@@ -19,6 +19,8 @@ import ErrorBoundray from "./component/ErrorBoundray"
 import Todo from './component/Todo'
 import TodoApi from "./component/TodoApi"
 import FileUpload from './pages/FileUpload'
+import AIChat from "./pages/AIChat"
+
 const App = () => {
   // const message = "<script>alert('Hacked!!!')</script>"
   return (
@@ -47,6 +49,7 @@ const App = () => {
           <Route path='todoapi' element={<TodoApi/>} />
           <Route path='upload' element={<FileUpload/>} />
           <Route path='user' element={<User/>}/>
+          <Route path='aichat' element={<AIChat/>}/>
           <Route path='course' element={<Course/>} >
             <Route path='course/:id' element={<CourseDetails/>} />
           </Route>

@@ -1,4 +1,5 @@
-const {openRouter} = require('../config/ai');
+const {openRouter, gemini, openai} = require('../config/ai');
+const sanitizeHtml = require('sanitize-html');
 
 const askOpenRouter = async(req, res) =>{
     try{
@@ -17,12 +18,18 @@ const askOpenRouter = async(req, res) =>{
                     role  : 'user',
                     content : question
                 }
-            ]
+            ],
+            max_tokens : 1000
+        })
+
+        const answer = sanitizeHtml(response.choices[0].message.content,{
+            allowedTags : ['p','b','h1','h2','strong','table'],
+            allowedAttributes : {}
         })
 
         res.status(200).json({
             success : true,
-            message : response.choices[0].message.content
+            message : answer
         })
 
 
@@ -34,4 +41,72 @@ const askOpenRouter = async(req, res) =>{
     }
 }
 
-module.exports = {askOpenRouter};
+const askGemini = async(req, res) =>{
+    try{
+        const {question} = req.body;
+
+        if(typeof question !== 'string' || !question.trim()){
+            return res.status(400).json({
+                message : "Enter the Question"
+            })
+        }
+
+        const response = await gemini.models.generateContent({
+            model : "gemini-3.8-flash",
+            contents : question
+        })
+
+        const answer = sanitizeHtml(response.text || "",{
+            allowedTags : ['p','b','h1','h2','strong','table'],
+            allowedAttributes : {}
+        })
+
+        res.status(200).json({
+            success : true,
+            message : answer
+        })
+
+
+    }catch(err){
+        res.status(500).json({
+            success : false,
+            message : "API Fetch Failed",
+            err
+        })
+    }
+}
+
+const askOpenai = async(req, res) =>{
+    try{
+        const {question} = req.body;
+
+        if(typeof question !== 'string' || !question.trim()){
+            return res.status(400).json({
+                message : "Enter the Question"
+            })
+        }
+
+        const response = await openai.responses.create({
+            model : "gpt-4o-mini",
+            input : question
+        })
+
+        const answer = sanitizeHtml(response.output_text,{
+            allowedTags : ['p','b','h1','h2','strong','table'],
+            allowedAttributes : {}
+        })
+
+        res.status(200).json({
+            success : true,
+            message : answer
+        })
+
+
+    }catch(err){
+        res.status(500).json({
+            success : false,
+            message : "API Fetch Failed"
+        })
+    }
+}
+module.exports = {askOpenRouter, askGemini, askOpenai};
