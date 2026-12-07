@@ -1,8 +1,9 @@
-const app = require('./app');
 const http = require('http');
 const {Server} = require('socket.io');
-const server = http.createServer(app);
 
+const {parse} = require('cookie');
+const app = require('./app');
+const server = http.createServer(app);
 const io = new Server(server,{
     cors:{
         origin:'http://localhost:5173',
@@ -11,20 +12,42 @@ const io = new Server(server,{
     }
 })
 
+io.use((socket,next)=>{
+    try{
+        const token = parse(socket.handshake.headers.cookie).token;
+        console.log(token)
+        if(!token){
+            return next(new Error("Login First"));
+        }
+        const decoded =  jwt.verify(token, process.env.JWT_SECRET);
+        socket.user = decoded;
+
+        console.log("Auth Successfull");
+        next();
+    
+        }catch(error){
+           console.log("Auth Not Successfull");
+           next(new Error(error.message))
+        }
+})
+
 io.on('connection',(socket)=>{
     console.log("User Connected");
-    console.log("user id : ",socket.id);
+    console.log("user id : ",socket.user.id);
 
     socket.on('sendMessage',(data)=>{
         console.log("Message Received");
-        io.emit('receiveMessage',data);
+        io.emit('receiveMessage',{
+            senderId : socket.user.id,
+            message : data
+        });
     })
     // socket.emit('message',`Hello ${socket.id}`);
     // socket.on('welcome',(data)=>{
     //     console.log(data);
     // })
     socket.on('disconnect',()=>{
-        console.log("User Disconnected : ", socket.id);
+        console.log("User Disconnected : ", socket.user.id);
     })
 })
 

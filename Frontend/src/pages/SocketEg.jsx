@@ -9,7 +9,9 @@ const SocketEg = () => {
     const [connected,setConnected] = useState(false);
     const [socket, setSocket] = useState(null);
     useEffect(()=>{
-        const newSocket = io('http://localhost:3000');
+        const newSocket = io('http://localhost:3000',{
+          withCredentials:true
+        });
         setSocket(newSocket);
         newSocket.on('connect',()=>{
             console.log("Server Connected : ",newSocket.id);
@@ -47,7 +49,7 @@ const SocketEg = () => {
         <Button onClick={(e)=>handleSubmit(e)}>Send 🚀</Button>
       </form>
       {messages.map((msg,index)=>(
-        <p key={index}>{msg}</p>
+        <p key={index}>{msg.senderId} : {msg.message}</p>
       ))}
     </div>
   )
