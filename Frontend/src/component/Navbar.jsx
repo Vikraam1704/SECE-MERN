@@ -45,6 +45,9 @@ const Navbar = () => {
             <li className="list">
               <Link to="todoapi">TodoWithApi</Link>
             </li>
+             <li className="list">
+              <Link to="socket">Socket Eg</Link>
+            </li>
             <li className="list">
               <Link to="upload">Upload File</Link>
             </li>

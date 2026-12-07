@@ -22,14 +22,15 @@ const askOpenRouter = async(req, res) =>{
             max_tokens : 1000
         })
 
-        const answer = sanitizeHtml(response.choices[0].message.content,{
-            allowedTags : ['p','b','h1','h2','strong','table'],
-            allowedAttributes : {}
-        })
+        // const answer = sanitizeHtml(response.choices[0].message.content,{
+        //     allowedTags : ['p','b','h1','h2','strong','table'],
+        //     allowedAttributes : {}
+        // })
 
         res.status(200).json({
             success : true,
-            message : answer
+            // message : answer
+            message : response.choices[0].message.content
         })
 
 

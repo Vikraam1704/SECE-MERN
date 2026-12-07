@@ -1,7 +1,7 @@
 const Todo = require('../models/Todo')
 exports.getTodo = async (req,res,next) =>{
     try{
-        const data = await Todo.find({user : req.user.id});
+        const data = await Todo.find(); //{user : req.user.id}
         res.status(200).json(data);
     }catch(err){
         next(err);
