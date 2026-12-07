@@ -1,6 +1,6 @@
 const http = require('http');
 const {Server} = require('socket.io');
-
+const jwt = require('jsonwebtoken')
 const {parse} = require('cookie');
 const app = require('./app');
 const server = http.createServer(app);
