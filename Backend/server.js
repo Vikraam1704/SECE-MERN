@@ -37,7 +37,11 @@ io.on('connection',(socket)=>{
 
     socket.on('sendMessage',(data)=>{
         console.log("Message Received");
-        io.emit('receiveMessage',{
+        // io.emit('receiveMessage',{
+        //     senderId : socket.user.id,
+        //     message : data
+        // });
+        socket.broadcast.emit('receiveMessage',{
             senderId : socket.user.id,
             message : data
         });

@@ -1,7 +1,8 @@
-const Todo = require('../models/Todo')
+const Todo = require('../models/Todo');
+const auditLogger = require('../utils/auditLogger');
 exports.getTodo = async (req,res,next) =>{
     try{
-        const data = await Todo.find(); //{user : req.user.id}
+        const data = await Todo.find({user : req.user.id}); //{user : req.user.id}
         res.status(200).json(data);
     }catch(err){
         next(err);
@@ -69,11 +70,23 @@ exports.deleteTodo = async (req,res,next) =>{
         });
 
         if(!data){
+            auditLogger.warn({
+                userId : req.user.id,
+                action : "DELETE_TODO",
+                resourceId : req.params.id,
+                status : "Failed"
+            })
             return res.status(404).json({
                 message : "Task not Found"
             })
         }
+        auditLogger.info({
+            userId : req.user.id,
+            action : "DELETE_TODO",
+            resourceId : data._id,
+            status : "SUCCESS"
 
+        })
         res.status(200).json({
             message : "Task Deleted Successfully"
         });

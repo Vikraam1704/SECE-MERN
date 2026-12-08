@@ -17,7 +17,6 @@ const SocketEg = () => {
             console.log("Server Connected : ",newSocket.id);
             setConnected(true);
             newSocket.on('receiveMessage',(data)=>{
-                console.log("Message Received", data);
                 setMessages((prev)=>[...prev,data]);
             })
         })
