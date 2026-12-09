@@ -23,8 +23,3 @@ describe("Server Route Check", () => {
     expect(response.body.message).toBe('Delete Route is Working!!')
   });
 });
-
-
-pm.test('Get Todo',()=>{
-    pm.response.to.have.status(401)
-})

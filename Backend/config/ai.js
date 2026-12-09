@@ -10,8 +10,8 @@ const gemini = new GoogleGenAI({
     apiKey : process.env.GEMINI_API_KEY
 })
 
-const openai = new OpenAI({
-    apiKey : process.env.OPENAI_API_KEY
-})
+// const openai = new OpenAI({
+//     apiKey : process.env.OPENAI_API_KEY
+// })
 
-module.exports = {openRouter, gemini, openai}
+module.exports = {openRouter, gemini}
