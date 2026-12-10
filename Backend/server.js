@@ -9,7 +9,7 @@ const connectDB = require('./config/db');
 const server = http.createServer(app);
 const io = new Server(server,{
     cors:{
-        origin:'https://sece-mern-zeta.vercel.app',
+        origin: true,
         methods : ['GET','POST'],
         credentials : true
     }
